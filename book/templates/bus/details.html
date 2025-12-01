@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Bookings - PGM Travellers</title>
+<style>
+
+/* ===== GENERAL ===== */
+body {
+    margin: 0;
+    font-family: Arial;
+    background: linear-gradient(120deg, #5b00db, #0077ff);
+}
+
+/* ===== PAGE ENTRY ANIMATION (EVERY TIME) ===== */
+.page-motion {
+    animation: pageEntry 1s ease-out forwards;
+}
+
+@keyframes pageEntry {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===== NAVBAR ===== */
+.navbar {
+    background: #fff;
+    padding: 12px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+}
+
+.logo img {
+    width: 30px;
+    margin-right: 8px;
+}
+
+.search-bar {
+    width: 40%;
+    padding: 10px;
+    border-radius: 20px;
+    border: 1px solid #ccc;
+}
+
+.user-info {
+    text-align: right;
+    animation: slideIn 0.8s ease;
+}
+
+.user-info p {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.user-info span {
+    font-size: 13px;
+    color: #555;
+}
+
+@keyframes slideIn {
+    from { opacity: 0; transform: translateX(30px); }
+    to   { opacity: 1; transform: translateX(0); }
+}
+
+/* ===== TITLE ===== */
+.title-section {
+    text-align: center;
+    margin-top: 40px;
+    color: #fff;
+}
+
+.title-section h1 {
+    margin: 0;
+    font-size: 38px;
+}
+
+/* ===== BOOKING CARD ===== */
+.booking-card {
+    width: 80%;
+    background: white;
+    margin: 25px auto;
+    padding: 20px;
+    border-radius: 15px;
+    color: #000;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.top-row {
+    display: flex;
+    justify-content: space-between;
+}
+
+.route-small {
+    font-size: 20px;
+    font-weight: bold;
+    margin-top: 8px;
+    color: #0044ff;
+}
+
+/* Expandable details */
+.details {
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: 0.5s ease;
+    margin-top: 10px;
+}
+
+.details.show {
+    max-height: 500px;
+    opacity: 1;
+}
+
+/* Route block */
+.route-box {
+    background: #f3f6ff;
+    padding: 12px;
+    border-radius: 10px;
+    margin-top: 10px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.route-box h4 {
+    margin: 0;
+}
+
+/* Review Buttons */
+.review-buttons {
+    margin-top: 15px;
+    display: flex;
+    gap: 15px;
+}
+
+.btn {
+    padding: 10px 18px;
+    border-radius: 20px;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn-see {
+    background: #0077ff;
+    color: white;
+}
+
+.btn-add {
+    background: #28a745;
+    color: white;
+}
+
+.btn:hover {
+    transform: scale(1.05);
+}
+
+/* Seats & price */
+.seat-title {
+    margin-top: 12px;
+    font-weight: bold;
+}
+
+.seats-row {
+    display: flex;
+    gap: 12px;
+    margin-top: 5px;
+}
+
+.seat {
+    color: #005eff;
+    font-weight: bold;
+}
+
+.price {
+    font-weight: bold;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .navbar {
+        flex-wrap: wrap;
+        text-align: center;
+    }
+
+    .search-bar {
+        width: 90%;
+        margin: 10px 0;
+    }
+
+    .user-info {
+        width: 100%;
+        text-align: center;
+        margin-top: 10px;
+    }
+
+    .review-buttons {
+        flex-direction: column;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🔥 PAGE WRAPPER FOR ANIMATION -->
+<div id="pageWrapper" class="page-motion">
+
+<header class="navbar">
+    <div class="logo">
+        🚌PGM Travellers
+    </div>
+
+    <input type="text" class="search-bar" placeholder="Search Bookings...">
+
+    <div class="user-info">
+        <p>Welcome, <strong>{{request.user.username}}</strong></p>
+        <span>{{request.user.email}}</span>
+    </div>
+</header>
+
+<section class="title-section">
+    <h1>My Bookings</h1>
+    <p>Your confirmed bus journeys</p>
+</section>
+{% for b in bookings %}
+<div class="booking-card" onclick="toggleDetails({{ forloop.counter }})">
+    <div class="top-row">
+        <h2 class="bus-name">{{b.bus}}</h2>
+        <div class="rating">6.0 ⭐</div>
+    </div>
+
+    <div class="route-small">{{b.starting_location}} → {{b.ending_location}}</div>
+
+    <div class="details" id="details-{{ forloop.counter }}">
+        <p><strong>Booking ID:</strong> PGM2023-5678</p>
+        <p><strong>Time</strong> {{b.time}}</p>
+
+        <div class="route-box">
+            <div>
+                <h4>{{b.starting_location}}</h4>
+                <p>{{b.departure_time}}</p>
+            </div>
+            <div>
+                <h4>{{b.ending_location}}</h4>
+                <p>{{b.arrival_time}}</p>
+            </div>
+        </div>
+
+        <p class="seat-title">AC Seater+</p>
+        <div class="seats-row">
+            <span class="seat">{{b.seats}}</span>
+        </div>
+
+        <p class="seat-title">Fare:</p>
+        <span class="price">300.00</span>
+
+        <!-- Review Buttons -->
+        <div class="review-buttons">
+            <button class="btn btn-see">See Review</button>
+            <button class="btn btn-add">Add Review</button>
+        </div>
+    </div>
+</div>
+{% endfor %}
+<script>
+/* Card Toggle */
+function toggleDetails(id) {
+    document.getElementById("details-" + id).classList.toggle("show");
+}
+
+/* PAGE ANIMATION EVERY TIME */
+document.addEventListener("DOMContentLoaded", () => {
+    const wrapper = document.getElementById("pageWrapper");
+
+    // Restart animation every page load
+    wrapper.classList.remove("page-motion");
+
+    setTimeout(() => {
+        wrapper.classList.add("page-motion");
+    }, 20);
+});
+</script>
+
+</body>
+</html>

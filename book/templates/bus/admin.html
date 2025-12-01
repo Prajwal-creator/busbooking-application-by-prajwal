@@ -1,0 +1,35 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+   <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+    <header>
+        <h1>Admin Dashboard</h1>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="login.html">Logout</a>
+        </nav>
+    </header>
+
+
+    <section class="admin-panel">
+        <div class="card">Total Users: <span>120</span></div>
+        <div class="card">Total Bookings: <span>340</span></div>
+        <div class="card">Active Buses: <span>25</span></div>
+        <div class="card">Revenue: <span>₹1,25,000</span></div>
+    </section>
+
+
+    <footer>
+        <p>&copy; 2025 Bus Booking Admin</p>
+    </footer>
+</body>
+
+</html>

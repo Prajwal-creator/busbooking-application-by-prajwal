@@ -1,0 +1,90 @@
+{%load static%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ bus.name }} - Seat Selection</title>
+    <link rel="stylesheet" href="{%static 'css/seats.css'%}">
+</head>
+<body>
+
+<div class="container">
+
+    <!-- Bus Info -->
+    <div class="bus-info">
+        <div class="bus-title">{{ bus.name }}</div>
+
+        <div class="info-grid">
+            <div class="info-box">
+                <b>Bus Number</b><br>{{ bus.number }}
+            </div>
+
+            <div class="info-box">
+                <b>Route</b><br>{{ bus.starting_location }} → {{ bus.ending_location }}
+            </div>
+
+            <div class="info-box">
+                <b>Timing</b><br>{{ bus.departure_time }} - {{ bus.arrival_time }}
+            </div>
+        </div>
+    </div>
+
+    <!-- Seats Section -->
+    <div class="seat-layout">
+
+        <div class="driver">Driver ⭕</div>
+
+        <div class="seat-grid">
+            {% for seat in seats %}
+                <div class="seat {% if seat.is_booked %}booked{% endif %}"
+                     data-seat="{{ seat.seat_number }}"
+                     data-booked="{{ seat.is_booked }}">
+                    {{ seat.seat_number }}
+                </div>
+                <input type="checkbox"name="seats"
+                id="check-{{seat.id}}"
+                value="{{seat.id}}"
+                style="display:none;">
+            {% endfor %}
+        </div>
+
+        <button class="book-btn" onclick="bookSeats()">Book Selected Seats</button>
+
+    </div>
+</div>
+
+<script>
+    let selectedSeats = [];
+
+    document.querySelectorAll(".seat").forEach(seat => {
+        seat.addEventListener("click", function () {
+            if (seat.dataset.booked === "True") return;
+
+            const seatNo = seat.dataset.seat;
+
+            if (selectedSeats.includes(seatNo)) {
+                selectedSeats = selectedSeats.filter(s => s !== seatNo);
+                seat.classList.remove("selected");
+            } else {
+                selectedSeats.push(seatNo);
+                seat.classList.add("selected");
+            }
+        });
+    });
+
+    function bookSeats() {
+        if (selectedSeats.length === 0) {
+            alert("Please select at least one seat!");
+            return;
+        }
+
+        // redirect to booking page with selected seat numbers
+        const seatParams = selectedSeats.join(",");
+        window.location.href = `/booking/?bus={{ bus.id }}&seats=${seatParams}`;
+    }
+</script>
+
+
+</body>
+</html>

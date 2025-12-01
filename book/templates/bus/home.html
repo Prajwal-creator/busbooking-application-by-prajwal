@@ -1,0 +1,86 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bus Booker</title>
+  <link rel="stylesheet" href="{%static 'css/amd.css'%}">
+</head>
+
+<body>
+  <header class="navbar">
+    <div class="logo">🚌 PGM Travellers</div>
+    <input type="text" placeholder="Search buses by route, name, or destination..." class="search-bar" />
+  <div class="profile-container">
+    <div class="profile-info">
+     <div class="hover-details">
+      <p class="name">Welcome {{ request.user.username }}</p>
+      <p class="email">{{ request.user.email }}</p>
+    </div>
+    <div class="amd">Profile</div>
+   
+  </div>
+
+  <!-- Dropdown -->
+  <div class="dropdown" id="profileDropdown">
+    <p><strong>{{ request.user.username }}</strong></p>
+    <p>{{ request.user.email }}</p>
+    <hr>
+    <button class="btn"><a href="{%url 'details_book'%}">My Bookings</a></button>
+    <button class="btn logout"><a href="{%url 'logout'%}">Logout</a></button>
+  </div>
+</div>
+
+  </header>
+
+  <section class="hero">
+    <h1>Find Your Perfect Bus</h1>
+    <p>Book comfortable and affordable bus tickets</p>
+  </section>
+  <section class="bus-list">
+    {% for i in bus_data %}
+    <div class="bus-card">
+      <div class="bus-header">
+        <h2>{{i.name}}</h2>
+        <div class="rating">{{i.rating}}⭐</div>
+      </div>
+      <div class="bus-route">
+        <div class="from">
+          <h3>{{i.starting_location}}</h3>
+          <p>{{i.departure_time}}</p>
+        </div>
+        <div class="to">
+          <h3>{{i.ending_location}}</h3>
+          <p>{{i.arrival_time}}</p>
+        </div>
+      </div>
+      <div class="bus-info">
+        <p>{{i.bus_type}}•Available Seats {{i.available_seats}}</p>
+      </div>
+      <div class="bus-footer">
+        <p class="price">{{i.price}}</p>
+        <button class="view-btn"><a style="color: aliceblue;" href="{%url 'seat' i.id%}">View Seats</a></button>
+      </div>
+    </div>
+    {% endfor %}
+  </section>
+</body>
+<script>
+  const profile = document.querySelector(".profile-container");
+  const dropdown = document.getElementById("profileDropdown");
+
+  profile.addEventListener("click", function () {
+    dropdown.style.display =
+      dropdown.style.display === "block" ? "none" : "block";
+  });
+
+  // Close dropdown if clicked outside
+  document.addEventListener("click", function (e) {
+    if (!profile.contains(e.target)) {
+      dropdown.style.display = "none";
+    }
+  });
+</script>
+</html>

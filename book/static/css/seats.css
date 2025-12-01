@@ -1,0 +1,126 @@
+ body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #6a11cb, #2575fc);
+            font-family: "Poppins", sans-serif;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 20px auto;
+            padding: 20px;
+        }
+
+        /* Bus Info Card */
+        .bus-info {
+            background: white;
+            padding: 25px;
+            border-radius: 20px;
+            text-align: center;
+            margin-bottom: 25px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .bus-title {
+            font-size: 30px;
+            font-weight: 700;
+            color: #4a23e0;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .info-box b { font-size: 18px; }
+
+        /* Straight Seat Layout */
+        .seat-layout {
+            background: white;
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .driver {
+            background: #00d2ff;
+            padding: 12px;
+            border-radius: 10px;
+            text-align: center;
+            color: white;
+            margin-bottom: 18px;
+            font-size: 18px;
+        }
+
+        .seat-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr); /* straight layout */
+            gap: 15px;
+            justify-items: center;
+        }
+
+        .seat {
+            width: 65px;
+            height: 65px;
+            background: #2ecc71;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            border-radius: 14px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 17px;
+            transition: 0.25s ease;
+            user-select: none;
+            animation: pop 0.3s ease-out;
+        }
+
+        .seat:hover {
+            transform: scale(1.12);
+        }
+
+        .booked {
+            background: #e74c3c !important;
+            cursor: not-allowed;
+        }
+
+        .selected {
+            background: #3498db !important;
+        }
+
+        @keyframes pop {
+            0% { transform: scale(0.6); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        /* Book button */
+        .book-btn {
+            width: 100%;
+            margin-top: 25px;
+            padding: 15px;
+            border-radius: 12px;
+            background: #2575fc;
+            color: white;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            transition: 0.25s;
+        }
+
+        .book-btn:hover {
+            background: #1a5cd6;
+        }
+
+        @media(max-width: 600px) {
+            .seat {
+                width: 55px;
+                height: 55px;
+                font-size: 14px;
+            }
+            .seat-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }

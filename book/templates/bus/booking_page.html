@@ -1,0 +1,45 @@
+{%load static%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enter Details</title>
+    <link rel="stylesheet" href="{%static 'css/book.css'%}">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <!-- Icons (Font Awesome) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+       
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Booking Details</h2>
+    <p>Enter your information to continue booking</p>
+
+    <form method="POST" action="">
+        {% csrf_token %}
+
+        <div class="input-group">
+            <i class="fa-solid fa-user"></i>
+            <input type="text" name="name" required placeholder="Your Name">
+        </div>
+
+        <div class="input-group">
+            <i class="fa-solid fa-envelope"></i>
+            <input type="email" name="email" required placeholder="Email Address">
+        </div>
+
+        <button type="submit">Continue</button>
+    </form>
+</div>
+
+</body>
+</html>
