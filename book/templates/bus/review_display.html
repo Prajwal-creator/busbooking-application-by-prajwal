@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ bus.bus_name }} Reviews</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #4A00E0, #8E2DE2);
+            color: #fff;
+        }
+
+        .container {
+            max-width: 1150px;
+            margin: auto;
+            padding: 50px 20px;
+            animation: fadeSlide 1s ease-out;
+        }
+
+        @keyframes fadeSlide {
+            0% {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .bus-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .bus-header h1 {
+            font-size: 40px;
+            margin-bottom: 5px;
+        }
+
+        .bus-header span {
+            font-size: 20px;
+            opacity: 0.9;
+        }
+
+        .review-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: white;
+            color: #000;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+            transition: transform .3s, box-shadow .3s;
+            animation: fadeIn .6s ease forwards;
+            opacity: 0;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.25);
+        }
+
+        @keyframes fadeIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: #6c4af2;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+            font-size: 18px;
+            text-transform: uppercase;
+            overflow: hidden;
+        }
+
+
+        .top-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .rating span {
+            color: gold;
+            font-size: 18px;
+        }
+
+        .date {
+            color: #777;
+            font-size: 13px;
+            margin-top: 10px;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="bus-header">
+            <h1>{{ bus.name }}</h1>
+            <span>Bus Number: {{ bus.number }}</span>
+            <br><br>
+            <h2>Customer Reviews</h2>
+        </div>
+
+        <div class="review-grid">
+            {% for r in reviews %}
+            <div class="card" style="animation-delay: {{ forloop.counter0 }}00ms;">
+
+                <div class="top-row">
+                    <div class="avatar">
+                        <div class="avatar">
+                            {% with uname=r.username|stringformat:"s" %}
+                            {{ uname|slice:":1"|upper }}{{ uname|slice:"1:2"|upper }}
+                            {% endwith %}
+                        </div>
+
+                    </div>
+                    <div>
+                        <strong>{{ r.username }}</strong> <br>
+                        <small>{{ r.email }}</small>
+                    </div>
+                </div>
+                <div class="rating">
+                    {% for i in "12345" %}
+                    {% if forloop.counter <= r.rating %} <span>★</span>
+                        {% else %}
+                        <span style="color:#ccc;">★</span>
+                        {% endif %}
+                        {% endfor %}
+                </div>
+                <p>{{ r.comment }}</p>
+
+                <p class="date">{{ r.created_at|timesince }} ago</p>
+            </div>
+            {% endfor %}
+        </div>
+
+    </div>
+
+</body>
+
+</html>

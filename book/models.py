@@ -23,6 +23,16 @@ class Bus(models.Model):
     def __str__(self):
         return self.name
 
+class Review(models.Model):
+    user = models.ForeignKey(Bus, on_delete=models.CASCADE,null=True)
+    username = models.ForeignKey(User, on_delete=models.CASCADE,null=True)
+    email = models.EmailField(null=True)
+    rating = models.PositiveSmallIntegerField()
+    comment = models.TextField(blank=True)
+    id_busy=models.IntegerField(null=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+
 
 class Seat(models.Model):
     bus = models.ForeignKey(Bus, on_delete=models.CASCADE,related_name="seats")
@@ -45,10 +55,11 @@ class Booking(models.Model):
     arrival_time = models.TimeField(null=True, blank=True)
     price = models.DecimalField(max_digits=10, decimal_places=2, null=True)
     time= models.DateTimeField(auto_now_add=True ,null=True)
+    id_bus=models.IntegerField(null=True)
+    
 
 class OTP(models.Model):
     email = models.EmailField(null=True, blank=True)
     code = models.CharField(max_length=6)
     created_at = models.DateTimeField(auto_now_add=True)
-
 

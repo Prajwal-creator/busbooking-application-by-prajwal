@@ -13,4 +13,6 @@ urlpatterns = [
     path("logout/", views.user_logout, name="logout"),
     path("bookings",views.details_book, name="details_book"),
     path('adminn/',views.adm,name="adminn"),
+    path('review/<int:id_bus>',views.rev,name="review"),
+    path('reviews/<int:id_bus>',views.review_display,name="revie"),
 ]

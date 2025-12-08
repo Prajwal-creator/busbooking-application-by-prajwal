@@ -1,7 +1,7 @@
 from django.shortcuts import render, redirect ,get_object_or_404 
 from django.core.mail import send_mail
 import random
-from .models import Booking, OTP, Seat ,Bus
+from .models import Booking, OTP, Seat ,Bus ,Review
 from django.db.models import Count, Q
 from django.contrib.auth.models import User
 from django.contrib.auth import authenticate, login, logout
@@ -134,7 +134,9 @@ def verify_otp(request,buss_id):
                 price = bus.price,
                 starting_location = bus.starting_location,
                 ending_location =bus.ending_location,
+                id_bus=bus.id,
                 is_confirmed=True,
+
             )
 
             seat_numbers = data["seats"].split(",")
@@ -282,4 +284,32 @@ def adm(request):
                                                   'available':availabe,
                                                   'activee':activee,
                                                   })
+
+def rev(request, id_bus):
+    busse=Bus.objects.get(id=id_bus)
+    if request.method == "POST":
+
+        rating = request.POST.get("rating")
+        review_text = request.POST.get("review")
+        obj=Review.objects.create(
+            username=request.user,
+            user=busse,
+            email=request.user.email,
+            rating=int(rating),
+            comment=review_text,
+            id_busy=id_bus,
+        )
+
+        print("the review has subbmitted successfully") 
+
+    return render(request,'bus/review.html')
+
+def review_display(request, id_bus):
+    bus = Bus.objects.get(id=id_bus)
+    reviews = Review.objects.filter(id_busy=id_bus)
+
+    return render(request, 'bus/review_display.html', {
+        'bus': bus,
+        'reviews': reviews
+    })
 
